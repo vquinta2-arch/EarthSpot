@@ -2,6 +2,102 @@
 
 Weekly Meeting Minutes - Vinny&Ethan
 Project: Geoguesser
+Meeting #03 | Week 03 | Date 2026-09-10
+
+Time: 10:00am - 10:30am (30 minutes)
+Location: In Person
+Facilitator: Ethan
+Note-taker: Vinny
+
+Attendance
+Present: Vinny and Ethan
+Absent / regrets: None
+
+Agenda
+1. Complete Presentation
+2. Highlight key features
+3. Create epics & user stories
+3. Think about potential add-ons
+
+Progress Since Last Meeting
+Found the datasets we plan to use.
+Have determined the technical requirements, specific technologies, tools, programming languages and frameworks planned for the project.
+Have created out high-level deliverables.
+Defined the research question of the project
+Outlined main scope of the project.
+Completed Presentation.
+
+Discussion and Decisions
+1. Complete Presentation
+Discussion: Discussed what needs to be on the presentation and whether or not we are expected to deviate from the presentation template.
+Decision: Follow the presentation template, not expected to be 
+Open questions: None.
+
+2. Highlight key features
+Discussion: Discussed what features that people already look for when guessing country.
+Decision: Decided to potentially focus on this as future features for the project. 
+Open questions: None.
+
+3. Create epics & user stories
+Discussion: Discussed what epics & user stories are; epics are the narrative goals of the project, while user stories are the user experience for the project.
+Decision: Ethan will focus on the epics & user stories for the presentation.
+Open questions: None.
+
+4. Think about potential add-ons
+Discussion: Discussed about potential add-ons to the project should things go well.
+Decision: Decided to think about potentially making a model to predict city-level should modelling countries go better than anticipated.
+Open questions: None.
+
+Action Items	
+#
+Action Item
+Owner
+Due
+Status
+1
+Schedule next meeting
+Vinny
+09/16
+Done
+2
+Complete 1st Page of Presentation
+Vinny 
+09/13
+In Progress
+3
+Complete 2nd Page of Presentation
+Ethan
+09/13
+In Progress
+
+
+4
+Work on creating proof of concept model
+Ethan
+09/25
+Not Started
+5
+Work on creating basic website
+Vinny
+09/25
+Not Started
+6
+Clean up one of the datasets in potential use
+Vinny
+09/25
+In Progress
+
+
+
+Risk and Blockers
+Nothing blocking progress.
+
+Next Meeting
+09/17 / 10:00am / In Person
+Focus: Initial model & Proof of concept
+
+Weekly Meeting Minutes - Vinny&Ethan
+Project: Geoguesser
 Meeting #02 | Week 02 | Date 2026-09-03
 
 Time: 10:00am - 10:30am (30 minutes)
