@@ -1,5 +1,89 @@
 **Archive!!**
 
+Website Planning:
+- Main page (What/How/Who) General Information
+- Interactive web interface for the user and model interaction
+Needs:
+- Must be able to interact with model (Upload image straight for model use)
+- Image must be deleted after usage
+- Easy and clear interface. Must not make user confused.
+- Intuitive use
+- Additional information such as displaying 1, 2 or three choices of where it's based on the model guessing
+- Initial Structure:
+- Main page
+- Web interface page -> Maybe structured with windows for user/model. Also, would like to include flags for all countries that can be guessed (depends on the dataset, but will be addressed). Also, possible legend?
+
+Weekly Meeting Minutes - Vinny&Ethan
+Project: EarthSpot
+Meeting #05 | Week 05 | Date 2026-09-24
+Time: 09:30am - 10:00am (30 minutes)
+Location: In Person
+Facilitator: Vinny
+Note-taker: Ethan
+Attendance
+- Present: Vinny and Ethan
+- Absent / regrets: None
+Agenda
+1. Future presentations (Regarding diagrams for the model).
+2. Tips for future presentations in general and specifics of the next presentation.
+3. Initial basic model for a simple proof of concept and results.
+Progress Since Last Meeting
+- Made two versions of an initial model which generated the following results: ~14% (raw
+pixels) and ~34% with backbone feature extraction for pretrained model resnet18
+(pretrained).
+- Data prepared and cleaned for use in the initial modeling.
+- Creation of a github and rolling archive that now is in GitHub.
+- Addressed a specific day to work on the website interface (Planning).
+Discussion and Decisions
+1. Future Presentations
+- Discussion: Discussed the specifics for the next presentation, such as it being a more
+technical presentation in the second week of October. Also, discussed some of the
+approaches such as being aware of the diagrams and possible uses for it. Specifically,
+State Machine and Use Case diagrams.
+- Decision: Will look into the diagram that best fits the Machine Learning features. Also,
+will include the User Case for the website which the users can get into contact with.
+- Open Questions: None
+2. Tips for future presentations in general and specifics of the next presentation
+- Discussion: Discussed about the specifics of the diagrams. For instance, since this
+project focuses on Machine Learning and models, we might need to consider different
+approaches to the structure of the diagrams.
+- Decision: After receiving feedback, have decided to make some sort of diagrams that are
+effective and useful regarding the representation of the model.
+- Open Questions: None
+3. Initial basic model for a simple proof of concept and results
+- Discussion: Discussed briefly about the initial model and some results generated.
+- Decision: Decided to continue developing the model further on, and improving results.
+- Open Questions: None
+Action Items
+# Action Item Owner Due Status
+1 Schedule next
+meeting
+Vinny 24/09 Done
+2 Schedule day to
+work website
+together
+Vinny 24/09 Done
+3 Initial version of
+website
+Vinny 27/09 In progress
+4 Improvement in
+model’s versions
+Ethan 27/09 In progress
+5 Setup the
+environment for
+the website on
+Droplet
+Vinny 27/09 Not Started
+6 Manipulating
+datasets
+Ethan 01/10 In Progress
+Risk and Blockers
+- Nothing blocking progress.
+Next Meeting
+- 10/01 / 10:00am / In Person
+- Focus: Second version of the model, initial website interface and future presentation
+information for the specific state of the project.
+
 Weekly Meeting Minutes - Vinny&Ethan
 Project: Geoguesser
 Meeting #03 | Week 03 | Date 2026-09-10
