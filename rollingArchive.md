@@ -1,8 +1,8 @@
 **Archive!!**
 
 Website Planning:
-- Main page (What/How/Who) General Information
-- Interactive web interface for the user and model interaction
+- Main page (What/How/Who) General Information and walkthrough the model
+- Second page: Interactive web interface for the user and model interaction
 Needs:
 - Must be able to interact with model (Upload image straight for model use)
 - Image must be deleted after usage
