@@ -1,0 +1,263 @@
+/* OverviewPage.css */
+
+.overview {
+  min-height: 100vh;
+}
+
+.overview__header {
+  margin-bottom: 56px;
+}
+
+.overview__intro {
+  max-width: 640px;
+  margin-top: 12px;
+}
+
+/* ── Main layout ── */
+.overview__layout {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 32px;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .overview__layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Timeline ── */
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.timeline__item {
+  padding: 24px 28px;
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.3s ease;
+}
+
+.timeline__item--open {
+  border-color: rgba(61, 220, 132, 0.4);
+  background: rgba(61, 220, 132, 0.05);
+}
+
+.timeline__header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.timeline__icon-wrap {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(61, 220, 132, 0.15);
+  border: 1px solid rgba(61, 220, 132, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.timeline__step-num {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #3ddc84;
+}
+
+.timeline__text {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+}
+
+.timeline__icon-emoji {
+  font-size: 1.6rem;
+}
+
+.timeline__title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 2px;
+}
+
+.timeline__summary {
+  font-size: 0.82rem;
+  color: rgba(255,255,255,0.55);
+}
+
+.timeline__chevron {
+  font-size: 1.6rem;
+  color: rgba(255,255,255,0.4);
+  transition: transform 0.3s ease;
+  flex-shrink: 0;
+}
+
+.timeline__chevron--open {
+  transform: rotate(90deg);
+  color: #3ddc84;
+}
+
+.timeline__detail {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  animation: fadeIn 0.25s ease;
+}
+
+.timeline__detail-text {
+  font-size: 0.92rem;
+  white-space: pre-line;
+  font-style: italic;
+  color: rgba(255,255,255,0.55);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Sidebar ── */
+.overview__sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  position: sticky;
+  top: 90px;
+}
+
+.sidebar-card {
+  padding: 28px 24px;
+}
+
+.sidebar-card__title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 20px;
+}
+
+.sidebar-card__note {
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.35);
+  margin-top: 14px;
+  font-style: italic;
+}
+
+/* Dataset stats grid */
+.stat-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.stat-cell {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 12px;
+  padding: 12px;
+  text-align: center;
+}
+
+.stat-cell__value {
+  display: block;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #3ddc84;
+}
+
+.stat-cell__label {
+  display: block;
+  font-size: 0.67rem;
+  color: rgba(255,255,255,0.45);
+  margin-top: 2px;
+  letter-spacing: 0.05em;
+}
+
+/* Architecture diagram */
+.placeholder-diagram {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.placeholder-diagram__box {
+  width: 100%;
+  padding: 10px 14px;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 10px;
+  font-size: 0.8rem;
+  text-align: center;
+  color: rgba(255,255,255,0.75);
+}
+
+.placeholder-diagram__box span {
+  font-size: 0.7rem;
+  color: rgba(255,255,255,0.4);
+  display: block;
+}
+
+.placeholder-diagram__box--accent {
+  border-color: rgba(79, 195, 247, 0.4);
+  background: rgba(79, 195, 247, 0.08);
+  color: #4fc3f7;
+}
+
+.placeholder-diagram__box--green {
+  border-color: rgba(61, 220, 132, 0.4);
+  background: rgba(61, 220, 132, 0.08);
+  color: #3ddc84;
+}
+
+.placeholder-diagram__arrow {
+  color: rgba(255,255,255,0.3);
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+/* Performance bars */
+.perf-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.perf-bar__header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.perf-bar__label {
+  font-size: 0.82rem;
+  color: rgba(255,255,255,0.7);
+}
+
+.perf-bar__value {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #3ddc84;
+}
+
+.perf-bar__track {
+  height: 6px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.perf-bar__fill {
+  height: 100%;
+  background: linear-gradient(90deg, #3ddc84, #4fc3f7);
+  border-radius: 3px;
+  transition: width 1s ease;
+}

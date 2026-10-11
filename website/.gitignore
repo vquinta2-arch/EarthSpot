@@ -1,0 +1,13 @@
+# ── Build output (this is what goes to the Droplet) ──────────────────────────
+# After running `npm run build`, the compiled site lands in dist/.
+# Do NOT put dist/ on the Droplet manually — only upload this folder.
+dist/
+
+# ── Local development dependencies ───────────────────────────────────────────
+# These are installed by `npm install` and live only on your machine.
+# Never upload node_modules to the Droplet.
+node_modules/
+
+# ── Misc ─────────────────────────────────────────────────────────────────────
+.DS_Store
+*.local
