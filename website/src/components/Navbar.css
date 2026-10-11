@@ -1,0 +1,99 @@
+/* Navbar.css — Styles for the top navigation bar */
+
+.navbar {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 48px);
+  max-width: 1100px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 28px;
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 50px;
+  z-index: 1000;
+  transition: all 0.35s ease;
+}
+
+.navbar--scrolled {
+  background: rgba(10, 30, 20, 0.75);
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+/* --- Brand --- */
+.navbar__brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: #fff;
+}
+
+.navbar__globe {
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.navbar__title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.navbar__ai {
+  color: #3ddc84;
+}
+
+/* --- Links --- */
+.navbar__links {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  list-style: none;
+}
+
+.navbar__link {
+  display: inline-block;
+  padding: 8px 18px;
+  border-radius: 50px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.75);
+  text-decoration: none;
+  transition: all 0.25s ease;
+}
+
+.navbar__link:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Active link = current page */
+.navbar__link.active {
+  color: #fff;
+  background: rgba(61, 220, 132, 0.18);
+  border: 1px solid rgba(61, 220, 132, 0.3);
+}
+
+/* CTA button style */
+.navbar__link--cta {
+  background: linear-gradient(135deg, rgba(22, 92, 59, 0.7), rgba(26, 58, 107, 0.7));
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #fff !important;
+  font-weight: 600;
+}
+
+.navbar__link--cta:hover {
+  background: linear-gradient(135deg, rgba(29, 122, 74, 0.9), rgba(33, 81, 160, 0.9));
+  box-shadow: 0 4px 16px rgba(61, 220, 132, 0.25);
+}
+
+.navbar__link--cta.active {
+  background: linear-gradient(135deg, #165c3b, #1a3a6b);
+}
