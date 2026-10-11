@@ -88,7 +88,7 @@ const REGION_COLORS = {
 // ── Stat chips shown in the hero
 const STATS = [
   { value: '55',    label: 'Countries' },
-  { value: '~150K', label: 'Images'   },
+  { value: '25,000', label: 'Images'   },
   { value: 'Top-3', label: 'Guesses'  },
 ]
 
@@ -97,27 +97,20 @@ const INFO_CARDS = [
   {
     icon: '🔍',
     heading: 'What is EarthSpot?',
-    body: `[PLACEHOLDER — Describe your project here. E.g.: EarthSpot is a
-    deep-learning model trained to identify the country depicted in a
-    street-level photograph. Upload any image and the model returns its
-    top three country predictions along with confidence scores.]`,
+    body: `EarthSpot is an AI-powered computer vision system trained to predict the country where a street-level photograph was captured. Upload any outdoor scene, and the system evaluates visual
+  features to return its top three country predictions along with confidence scores.`,
   },
   {
     icon: '⚙️',
     heading: 'How does it work?',
-    body: `[PLACEHOLDER — Briefly explain the technical pipeline. E.g.: The
-    model extracts visual features from the image using a convolutional
-    neural network backbone, then classifies those features into one of
-    55 country classes. Visit the Model Overview page for a deep-dive
-    into the architecture and training process.]`,
+    body: `EarthSpot leverages geolocal/StreetCLIP—a Vision Transformer adapted specifically for worldwide street views. The frozen backbone extracts 512-dimensional visual embeddings, which are
+  standardized and classified by a tuned multi-class Linear Probe head trained across 25,000 images in 55 nations.`,
   },
   {
     icon: '👤',
     heading: 'Who built it?',
-    body: `[PLACEHOLDER — Add your team / individual info here. E.g.: EarthSpot
-    AI was built by [Your Name] as part of the Senior Capstone Project at
-    [Your University], advised by [Professor Name]. The dataset was
-    assembled from publicly available street-level imagery.]`,
+    body: `EarthSpot is developed as a Senior Capstone Project by Vinicius Quintana and Ethan Moyer. The project benchmarks zero-shot foundation models against tuned linear probes for open-world street-
+  level geolocation.`,
   },
 ]
 
@@ -140,14 +133,13 @@ export default function HomePage() {
       ════════════════════════════════════════════ */}
       <section className="hero">
         <div className="hero__inner">
-          <p className="section-label">Senior Project · AI / Computer Vision</p>
+          <p className="section-label">EarthSpot</p>
           <h1 className="hero__headline">
             Can an AI tell where&nbsp;you&nbsp;are<br />
             just from a&nbsp;<span className="hero__highlight">photo?</span>
           </h1>
           <p className="hero__sub">
-            EarthSpot analyses a street-level image and predicts the country —
-            choosing from <strong>55 nations</strong> across 6&nbsp;continents.
+            EarthSpot analyses a street-level image and predicts the country around the globe.
           </p>
 
           {/* Quick-stat chips */}

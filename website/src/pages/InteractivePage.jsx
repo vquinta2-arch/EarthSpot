@@ -139,11 +139,10 @@ export default function InteractivePage() {
 
         {/* ── Page header ── */}
         <header className="interact__header">
-          <p className="section-label">Live Demo</p>
           <h1 className="section-title">Try EarthSpot</h1>
           <div className="divider" />
           <p className="section-body">
-            Upload a street-level photo — the model will return its top&nbsp;3
+            Upload a street-level photo the model will return its top&nbsp;3
             country guesses. The image is never stored on our servers.
           </p>
         </header>
