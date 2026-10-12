@@ -191,8 +191,9 @@ export default function OverviewPage() {
             <div className="glass-card sidebar-card">
               <h3 className="sidebar-card__title">🎯 Performance</h3>
               <div className="perf-bars">
-                <PerformanceBar label="Top-1 Accuracy" value={0} placeholder />
-                <PerformanceBar label="Macro F1-Score" value={0} placeholder />
+                <PerformanceBar label="Top-1 Accuracy" value={88.89} placeholder />
+                <PerformanceBar label="Top-5 Accuracy" value={99.09} placeholder />
+                <PerformanceBar label="Macro F1-Score" value={83.20} placeholder />
               </div>
             </div>
           </aside>
