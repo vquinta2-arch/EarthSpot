@@ -37,6 +37,18 @@ const ALL_COUNTRIES = Object.keys(COUNTRY_FLAGS)
 // Confidence bar colours for rank 1 / 2 / 3
 const RANK_COLORS = ['#3ddc84', '#4fc3f7', '#a78bfa']
 
+// Backend endpoint. Relative on purpose: in production nginx forwards /api/ to
+// the FastAPI server; in development the dev-server proxy does (see README).
+const API_URL = '/api/predict'
+const MAX_UPLOAD_BYTES = 10 * 1024 * 1024 // server rejects anything larger
+
+// The model's country names may differ slightly in spelling/underscores from the
+// names used for flags above (e.g. "United_Kingdom"). Match on letters only so the
+// flag and display name always line up.
+const normalize = (s) => s.toLowerCase().replace(/[^a-z]/g, '')
+const CANONICAL = Object.fromEntries(ALL_COUNTRIES.map(c => [normalize(c), c]))
+const canonicalName = (name) => CANONICAL[normalize(name)] ?? name
+
 // ─────────────────────────────────────────────────────────────────────────────
 export default function InteractivePage() {
   // ── State ──────────────────────────────────────────────────────────────────
@@ -55,6 +67,10 @@ export default function InteractivePage() {
   const processFile = useCallback((file) => {
     if (!file || !file.type.startsWith('image/')) {
       setError('Please upload a valid image file (JPEG, PNG, WEBP …).')
+      return
+    }
+    if (file.size > MAX_UPLOAD_BYTES) {
+      setError('That image is larger than 10 MB. Please choose a smaller one.')
       return
     }
 
@@ -96,16 +112,9 @@ export default function InteractivePage() {
   }
 
   // ── Analyse (send to model) ────────────────────────────────────────────────
-  // TODO: Replace the simulated delay below with a real fetch() call to your
-  //       backend API endpoint once it is ready.
-  //
-  //  Example real implementation:
-  //    const formData = new FormData()
-  //    formData.append('image', imageFile)
-  //    const res  = await fetch('http://localhost:8000/predict', { method: 'POST', body: formData })
-  //    const data = await res.json()        // { predictions: [{country, confidence}, ...] }
-  //    setPredictions(data.predictions)
-  //
+  // Sends the image to the FastAPI backend as multipart form data (field "file").
+  // The API returns { predictions: [{ country, probability }, ...] } (top 5, best
+  // first); we keep the top 3 and rename probability -> confidence for the UI.
   const handleAnalyze = async () => {
     if (!imageFile) return
     setIsAnalyzing(true)
@@ -113,20 +122,33 @@ export default function InteractivePage() {
     setError(null)
 
     try {
-      // ── PLACEHOLDER: simulate a 2-second API call ──────────────────────────
-      await new Promise(resolve => setTimeout(resolve, 2000))
+      const formData = new FormData()
+      formData.append('file', imageFile)
 
-      // ── PLACEHOLDER predictions (replace with real API response) ──────────
-      const mockPredictions = [
-        { country: 'Japan',   confidence: 0.74 },
-        { country: 'Taiwan',  confidence: 0.14 },
-        { country: 'South Korea', confidence: 0.06 },
-      ]
-      setPredictions(mockPredictions)
-      // ── END PLACEHOLDER ────────────────────────────────────────────────────
+      let res
+      try {
+        res = await fetch(API_URL, { method: 'POST', body: formData })
+      } catch {
+        throw new Error('Failed to contact the model API. Make sure the backend is running.')
+      }
 
+      if (!res.ok) {
+        // FastAPI errors look like { detail: "..." }
+        const body = await res.json().catch(() => ({}))
+        throw new Error(
+          typeof body.detail === 'string' ? body.detail : `The model API returned an error (${res.status}).`
+        )
+      }
+
+      const data = await res.json()
+      setPredictions(
+        data.predictions.slice(0, 3).map(p => ({
+          country: canonicalName(p.country),
+          confidence: p.probability,
+        }))
+      )
     } catch (err) {
-      setError('Failed to contact the model API. Make sure the backend is running.')
+      setError(err.message)
     } finally {
       setIsAnalyzing(false)
     }

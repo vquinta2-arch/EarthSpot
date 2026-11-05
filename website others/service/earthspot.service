@@ -1,0 +1,15 @@
+[Unit]
+Description=EarthSpot inference API
+After=network.target
+
+[Service]
+User=www-data
+WorkingDirectory=/opt/earthspot/server
+Environment=HF_HUB_OFFLINE=1
+Environment=TRANSFORMERS_OFFLINE=1
+ExecStart=/opt/earthspot/venv/bin/uvicorn app:app --host 127.0.0.1 --port 8000 --workers 1
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
